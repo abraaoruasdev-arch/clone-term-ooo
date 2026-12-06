@@ -15,15 +15,13 @@ def banner():
     art = """
 #################################################
 #                                               #
-#                   JOGO TERM                   #
+#                   JOGO TERMO                  #
 #                                               #
 #         Descubra a palavra secreta!           #
 #                                               #
 #                by Abbazzz                     #
+#                                               #
 #################################################
 """
     print(art)
-    print("""
-    #     SELECIONE A DIFICULDADE     #
-
-    DIGITE DE 1 A 5 PARA DEFINIR QUANTAS PALAVRAS DEVE DESCOBRIR: """)
+    print("Digite palavras de 5 LETRAS, voce tem 6 TENTATIVAS!\n")
