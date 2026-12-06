@@ -6,60 +6,69 @@ from functions import banner, acertouLetraAmarelo, acertouLetraVerde
 with open("palavras.txt", "r", encoding="utf-8") as arquivo:
     palavras = [linha.strip() for linha in arquivo]
 
-palavrasTentadas = {} # Dicionario para guardar os chutes
-dados = [] # Lista temporaria para mostrar na listagem de chutes
-
 banner() # Interface no terminal
 
-# Escolhendo palavra para o jogo
-palavraSecreta1 = random.choice(palavras)
-tentativas = 6
+# Loop para jogar novamente
+while True:
 
-numeroTentativa = 1
-while numeroTentativa <= tentativas:
-    # Pede a adivinhação
-    chute = input("\n").strip().lower()
+    palavrasTentadas = {} # Dicionario para guardar os chutes
+    dados = [] # Lista temporaria para mostrar na listagem de chutes
 
-    # Verificando se tentativa é valida
-    if len(chute) != len(palavraSecreta1):
-        print("Tentativa invalida, digite uma palavra com 5 letras!")
-        continue
+    # Escolhendo palavra para o jogo
+    palavraSecreta1 = random.choice(palavras)
+    tentativas = 6
 
-    resultado = ""
-    letrasRestantes = {}
+    numeroTentativa = 1
+    while numeroTentativa <= tentativas:
+        # Pede a adivinhação
+        chute = input("\n").strip().lower()
 
-    for i in range(len(palavraSecreta1)):
-        if palavraSecreta1[i] != chute[i]:
-            letrasRestantes[palavraSecreta1[i]] = letrasRestantes.get(palavraSecreta1[i], 0) + 1
+        # Verificando se tentativa é valida
+        if len(chute) != len(palavraSecreta1):
+            print("Tentativa invalida, digite uma palavra com 5 letras!")
+            continue
 
-    # Verificando cada letra por letra e comparando com a palavra secreta
-    for i in range(len(palavraSecreta1)):
+        resultado = ""
+        letrasRestantes = {}
 
-        # LETRA CORRETA NA POSICAO CORRETA = VERDE
-        if chute[i] == palavraSecreta1[i]:
-            resultado += acertouLetraVerde(chute[i])
-        # LETRA ESTA NA PALAVRA (FORA DA POSICAO CORRETA) = AMARELA
-        elif chute[i] in letrasRestantes and letrasRestantes[chute[i]] > 0:
-            resultado += acertouLetraAmarelo(chute[i])
-            letrasRestantes[chute[i]] -= 1
-        else:
-            resultado += chute[i]
+        for i in range(len(palavraSecreta1)):
+            if palavraSecreta1[i] != chute[i]:
+                letrasRestantes[palavraSecreta1[i]] = letrasRestantes.get(palavraSecreta1[i], 0) + 1
 
-    # Armazenando a palavra tentada e mostrando numa listagem
-    palavrasTentadas[numeroTentativa] = {
-        "palavra": chute,
-        "resultado": resultado
-    }
+        # Verificando cada letra por letra e comparando com a palavra secreta
+        for i in range(len(palavraSecreta1)):
 
-    print("\nPalavras tentadas:")
-    for tentativa, dados in palavrasTentadas.items():
-        print(f"{tentativa}ª: {dados['palavra']} -> {dados['resultado']}")
+            # LETRA CORRETA NA POSICAO CORRETA = VERDE
+            if chute[i] == palavraSecreta1[i]:
+                resultado += acertouLetraVerde(chute[i])
+            # LETRA ESTA NA PALAVRA (FORA DA POSICAO CORRETA) = AMARELA
+            elif chute[i] in letrasRestantes and letrasRestantes[chute[i]] > 0:
+                resultado += acertouLetraAmarelo(chute[i])
+                letrasRestantes[chute[i]] -= 1
+            else:
+                resultado += chute[i]
 
-    # Loop
-    numeroTentativa += 1
+        # Armazenando a palavra tentada e mostrando numa listagem
+        palavrasTentadas[numeroTentativa] = {
+            "palavra": chute,
+            "resultado": resultado
+        }
 
-    if chute == palavraSecreta1:
-        print("Parabens, voce acertou!!!")
+        print("\nPalavras tentadas:")
+        for tentativa, dados in palavrasTentadas.items():
+            print(f"{tentativa}ª: {dados['palavra']} -> {dados['resultado']}")
+
+        # Loop
+        numeroTentativa += 1
+
+        if chute == palavraSecreta1:
+            print("Parabens, voce acertou!!!")
+            break
+    else:
+        print("Voce perdeu, muitas tentativas! A palavra certa era:\n", palavraSecreta1)
+
+    resposta = input("\nJogar novamente? [S/N] ").strip().upper()
+
+    if resposta != ("S" or "s"):
+        print("Obrigado por jogar!")
         break
-else:
-    print("Voce perdeu, muitas tentativas! A palavra certa era:\n", palavraSecreta1)
