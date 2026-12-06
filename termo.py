@@ -6,16 +6,19 @@ from functions import banner, acertouLetraAmarelo, acertouLetraVerde
 with open("palavras.txt", "r", encoding="utf-8") as arquivo:
     palavras = [linha.strip() for linha in arquivo]
 
+palavrasTentadas = {} # Dicionario para guardar os chutes
+dados = [] # Lista temporaria para mostrar na listagem de chutes
+
 banner() # Interface no terminal
 
 # Escolhendo palavra para o jogo
 palavraSecreta1 = random.choice(palavras)
 tentativas = 6
 
-for numeroTentativa in range(1, tentativas + 1):
-    # Mostra qual a tentativa e pede a adivinhação
-    print("Tentativa:", numeroTentativa)
-    chute = input("").strip().lower()
+numeroTentativa = 1
+while numeroTentativa <= tentativas:
+    # Pede a adivinhação
+    chute = input("\n").strip().lower()
 
     # Verificando se tentativa é valida
     if len(chute) != len(palavraSecreta1):
@@ -42,7 +45,18 @@ for numeroTentativa in range(1, tentativas + 1):
         else:
             resultado += chute[i]
 
-    print(resultado)
+    # Armazenando a palavra tentada e mostrando numa listagem
+    palavrasTentadas[numeroTentativa] = {
+        "palavra": chute,
+        "resultado": resultado
+    }
+
+    print("\nPalavras tentadas:")
+    for tentativa, dados in palavrasTentadas.items():
+        print(f"{tentativa}ª: {dados['palavra']} -> {dados['resultado']}")
+
+    # Loop
+    numeroTentativa += 1
 
     if chute == palavraSecreta1:
         print("Parabens, voce acertou!!!")
