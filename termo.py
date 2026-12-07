@@ -1,10 +1,15 @@
 import random
+import unicodedata
 from functions import banner, acertouLetraAmarelo, acertouLetraVerde
+
+
+def normalizar(texto):
+    return unicodedata.normalize("NFC", texto).casefold()
 
 
 # Variavel para pegar as palavras na lista
 with open("palavras.txt", "r", encoding="utf-8") as arquivo:
-    palavras = [linha.strip() for linha in arquivo]
+    palavras = [normalizar(linha.strip()) for linha in arquivo if linha.strip()]
 
 banner() # Interface no terminal
 
@@ -21,7 +26,7 @@ while True:
     numeroTentativa = 1
     while numeroTentativa <= tentativas:
         # Pede a adivinhação
-        chute = input("\n").strip().lower()
+        chute = normalizar(input("\n").strip())
 
         # Verificando se tentativa é valida
         if len(chute) != len(palavraSecreta1):
@@ -69,6 +74,6 @@ while True:
 
     resposta = input("\nJogar novamente? [S/N] ").strip().upper()
 
-    if resposta != ("S" or "s"):
+    if resposta != "S":
         print("Obrigado por jogar!")
         break
