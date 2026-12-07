@@ -2,11 +2,8 @@ import random
 import unicodedata
 from functions import banner, acertouLetraAmarelo, acertouLetraVerde
 
-
 def normalizar(texto):
     return unicodedata.normalize("NFC", texto).casefold()
-
-#teste
 
 # Variavel para pegar as palavras na lista
 with open("palavras.txt", "r", encoding="utf-8") as arquivo:
